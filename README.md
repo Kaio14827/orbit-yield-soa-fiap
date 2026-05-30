@@ -6,7 +6,7 @@ Este projeto é uma **API RESTful** de alta performance, desenvolvida seguindo o
 ## 👥️ Desenvolvedores
 - Gustavo Viega Lopes Martins **RM555885**
 - Gustavo Yuji Osugi **RM555034**
-- Kaio Drago Lima Souza *RM556095*
+- Kaio Drago Lima Souza **RM556095**
 - Otávio Santos de Lima Ferrão **RM556452**
 - Vitor Rivas Cardoso **RM556404**
 
