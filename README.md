@@ -1,7 +1,14 @@
-# 🛰️API de Monitoramento Agrícola por Satélites
+# 🛰️ API de Monitoramento Agrícola por Satélites
 *Solução de monitoramento agrícola via satélite para produtividade e redução de perdas.*
 
 Este projeto é uma **API RESTful** de alta performance, desenvolvida seguindo os princípios de **Arquitetura Orientada a Serviços (SOA) e Cibersegurança**. O foco central é o processamento de dados de sensoriamento remoto (via satélite) para entregar *insights* sobre safras, garantindo que o agricultor possa tomar decisões baseadas em dados para reduzir prejuízos e otimizar o rendimento das colheitas.
+
+## 👥️ Desenvolvedores
+- Gustavo Viega Lopes Martins **RM555885**
+- Gustavo Yuji Osugi **RM555034**
+- Kaio Drago Lima Souza *RM556095*
+- Otávio Santos de Lima Ferrão **RM556452**
+- Vitor Rivas Cardoso **RM556404**
 
 ## 🚀 Tecnologias Utilizadas
 - **Java 17 | Spring Boot 3.5**
