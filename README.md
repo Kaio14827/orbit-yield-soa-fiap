@@ -22,6 +22,54 @@ A solução foi desenhada para ser modular, desacoplada e interoperável, seguin
 - **SOA (Service-Oriented Architecture):** O módulo *OrbitYield* atua como um serviço independente e reutilizável, facilitando a orquestração com outros microserviços em um ambiente de Global Solutions.
 - **Camada de Persistência:** Utilização de *Spring Data JPA* com banco de dados em memória H2 para alta performance em ambiente de desenvolvimento, facilmente extensível para bancos relacionais corporativos.
 
+## Diagrama de Classes
+```mermaid
+graph TD
+    %% Estilos dos componentes
+    classDef main fill:#f4f4f4,stroke:#333,stroke-width:1px;
+    classDef controller fill:#d1e7dd,stroke:#0f5132,stroke-width:2px;
+    classDef service fill:#fff3cd,stroke:#856404,stroke-width:2px;
+    classDef repo fill:#cce5ff,stroke:#004085,stroke-width:2px;
+    classDef db fill:#f8d7da,stroke:#721c24,stroke-width:2px;
+    classDef csv fill:#e2e3e5,stroke:#383d41,stroke-width:1px,stroke-dasharray: 5 5;
+
+    %% Entrada do Sistema
+    User((Usuário / Cliente)) -->|HTTP Request| Controller
+
+    subgraph Camada_API [Camada de Controllers]
+        Controller[MonitoramentoController / SafraController]:::controller
+    end
+
+    subgraph Camada_Servico [Camada de Serviços]
+        Service[MonitoramentoService / SafraService]:::service
+        LeituraService[LeituraDadosService]:::service
+    end
+
+    subgraph Camada_Dados [Persistência]
+        Repo[MonitoramentoRepository / SafraRepository]:::repo
+        DB[(Banco de Dados H2/MySQL)]:::db
+    end
+
+    subgraph Recursos [Pasta Resources]
+        CSV1[timun_akhir.csv]:::csv
+        CSV2[yield_df.csv]:::csv
+    end
+
+    %% Conexões do Fluxo
+    Controller -->|Chama Métodos| Service
+    Service -->|Utiliza| Repo
+    Repo -->|CRUD| DB
+    
+    %% Fluxo de processamento de arquivos
+    CSV1 -->|Leitura de Dados| LeituraService
+    CSV2 -->|Leitura de Dados| LeituraService
+    LeituraService -->|Persiste via| Service
+
+    %% Notas Adicionais
+    note1[Configurações: OpenApiConfig, SecurityConfig]
+```
+O sistema segue uma arquitetura em camadas **(Layered Architecture)**, garantindo a separação entre a exposição de dados e a lógica de persistência. O fluxo inicia-se nos *Controllers*, responsáveis pelo recebimento de requisições, e delega o processamento de regras de negócio aos *Services*. Um diferencial desta solução é o ```LeituraDadosService```, que integra os arquivos **CSV** da pasta resources ao fluxo de dados. A persistência é gerenciada via Repositories, utilizando ```DTOs``` para o tráfego seguro de informações entre as camadas e as Entidades para o mapeamento eficiente com o banco de dados.
+
 ## 🛡️ **Camada de Segurança e Governança**
 A segurança foi tratada como um pilar fundamental e não como um componente adicional.
 
@@ -79,4 +127,5 @@ Para acessar os dados com autenticação, clique no botão **Authorize**, e depo
 
 **Nota de Segurança:** O acesso ao console do banco de dados é restrito e gerenciado pelas políticas de segurança definidas no `SecurityConfig`, garantindo que apenas usuários autorizados tenham visibilidade sobre os dados sensíveis da safra.
 
-*Desenvolvido sob o escopo da iniciativa ***Global Solutions | Space Connect da FIAP***, este trabalho é o resultado de uma imersão técnica voltada ao fomento de soluções sustentáveis para o setor espacial e agrícola.*
+
+"*Desenvolvido sob o escopo da iniciativa ***Global Solutions | Space Connect da FIAP***, este trabalho é o resultado de uma imersão técnica voltada ao fomento de soluções sustentáveis para o setor espacial e agrícola.*"
