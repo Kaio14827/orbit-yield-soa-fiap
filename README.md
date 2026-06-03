@@ -32,8 +32,12 @@ A segurança foi tratada como um pilar fundamental e não como um componente adi
 
 ### 2. Controles de Acesso
 - **Autenticação Obrigatória:** Implementação de `SecurityFilterChain` com padrão `Basic Auth` em todos os endpoints.
+<img width="953" height="404" alt="Screenshot 2026-06-03 135411" src="https://github.com/user-attachments/assets/7b13a2e9-7e4f-4b1b-938e-f0262133a680" />
+<img width="1897" height="857" alt="Screenshot 2026-06-03 135256" src="https://github.com/user-attachments/assets/0bd4e48b-f136-4a8b-aa92-812c15c21239" />
+
 - **Princípio de Privilégio Mínimo:** Acesso restrito a recursos da API apenas para usuários autenticados.
 - **Segurança de Identidade:** Uso de `BCryptPasswordEncoder` para *hashing* de credenciais, garantindo que nenhuma senha sensível seja armazenada em formato legível.
+<img width="802" height="311" alt="Screenshot 2026-06-03 135746" src="https://github.com/user-attachments/assets/f8e38c44-f714-4323-ab86-e8d96dab6a62" />
 
 ### 3. Governança e Compliance
 - **Alinhamento ISO 27001:** O sistema atende com autenticação robusta para todos os ativos de informação.
@@ -75,4 +79,4 @@ Para acessar os dados com autenticação, clique no botão **Authorize**, e depo
 
 **Nota de Segurança:** O acesso ao console do banco de dados é restrito e gerenciado pelas políticas de segurança definidas no `SecurityConfig`, garantindo que apenas usuários autorizados tenham visibilidade sobre os dados sensíveis da safra.
 
-*Desenvolvido sob o escopo da iniciativa Global Solutions: ***Space Connect da FIAP***, este trabalho é o resultado de uma imersão técnica voltada ao fomento de soluções sustentáveis para o setor espacial e agrícola.*
+*Desenvolvido sob o escopo da iniciativa ***Global Solutions | Space Connect da FIAP***, este trabalho é o resultado de uma imersão técnica voltada ao fomento de soluções sustentáveis para o setor espacial e agrícola.*
